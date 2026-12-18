@@ -1,3 +1,39 @@
+// Keep the MP4 links usable without JavaScript. Load the player only on request.
+(function () {
+  var dialog = document.getElementById("paper-video");
+  if (!dialog || !dialog.showModal) return;
+
+  var player = dialog.querySelector("video");
+  var error = dialog.querySelector("p");
+  document.querySelectorAll('a[aria-controls="paper-video"]').forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      error.hidden = true;
+      error.querySelector("a").href = link.href;
+      dialog.showModal();
+      player.src = link.href;
+      // Browser playback policies may require another click on the native controls.
+      player.play().catch(function () {});
+    });
+  });
+
+  player.addEventListener("error", function () {
+    if (dialog.open) error.hidden = false;
+  });
+  dialog.querySelector(".paper-video-close").addEventListener("click", function () {
+    dialog.close();
+  });
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", function () {
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+  });
+})();
+
 // Theme toggle with persistence + system preference
 (function () {
   var root = document.documentElement;

@@ -86,6 +86,7 @@
       <section class="section" id="news">
         <h2>News</h2>
         <ul class="news">
+          <li><span class="date">2026.12</span><span class="txt">Our paper, "<i>Taming TRELLIS.2: Topology-Aware Online Post-Training for 3D Mesh Generation</i>", has been accepted to <strong>ICLR 2027</strong>. Congrats to Zheng Xia.</span></li>
           <li><span class="date">2026.10</span><span class="txt">Yating attended <strong>EMNLP 2026</strong>, Budapest, Hungary.</span></li>
           <li><span class="date">2026.09</span><span class="txt">Yaqi attended <strong>ECCV 2026</strong>, Malmö, Sweden.</span></li>
           <li><span class="date">2026.08</span><span class="txt">Our paper, "<i>DeferredSeg: A Multi-Expert Deferral Framework for Medical Image Segmentation</i>", was accepted by <strong>Pattern Recognition Journal</strong>. Congrats to Qiuyu Tian.</span></li>
@@ -118,6 +119,46 @@
 
 
        <h3 class="group">Generative Models</h3>
+
+        <div class="paper-box">
+          <div class="paper-box-media">
+            <div class="badge">ICLR 2027</div>
+            <a class="paper-box-image paper-video-cover" href="assets/video/TopoFT.mp4"
+               aria-controls="paper-video" aria-haspopup="dialog" aria-label="Play Complex Shapes, 2 minutes 24 seconds">
+              <img src="assets/img/pubs/TopoFT-cover.jpg" alt="" loading="lazy">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>
+              <span aria-hidden="true">2:24</span>
+            </a>
+          </div>
+          <div class="pub-body">
+            <div class="pub-title">Taming TRELLIS.2: Topology-Aware Online Post-Training for 3D Mesh Generation</div>
+            <div class="pub-authors">Zheng Xia, Manyi Li, Zichen Zhong, Yongshun Gong, <span class="me">Haoliang Sun</span>*</div>
+            <div class="pub-venue">International Conference on Learning Representations (ICLR), 2027.</div>
+            <div class="pub-links">
+              <a href="https://openreview.net/forum?id=jEhhebXEEl"
+               target="_blank" rel="noopener"
+               title="Code available in the supplementary material on OpenReview">
+               Code (Supplement)
+              </a>
+
+              <a class="paper-video-link" href="assets/video/TopoFT.mp4" aria-controls="paper-video" aria-haspopup="dialog">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg>Video
+              </a>
+            </div>
+            <!--
+
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2603.10718" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/haolsun/Riemannian_MeanFlow" target="_blank" rel="noopener">Code</a>
+            </div>
+
+            -->
+          
+          </div>
+        </div>
+
+     
+        
         <div class="paper-box">
           <div class="paper-box-media">
             <div class="badge">ICML 2026</div>
@@ -133,6 +174,7 @@
             </div>
           </div>
         </div>
+
         <div class="paper-box">
           <div class="paper-box-media">
             <div class="badge">ICCV 2019</div>
@@ -495,6 +537,19 @@
 
     </main>
   </div>
+
+  <dialog id="paper-video" aria-labelledby="paper-video-title">
+    <header>
+      <strong id="paper-video-title">Taming TRELLIS.2 · Complex Shapes</strong>
+      <button type="button" class="paper-video-close" aria-label="Close video" autofocus>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 5l10 10M5 15L15 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+    <video controls playsinline preload="none" aria-label="Complex Shapes: Pretrained and TopoFT mesh comparison"></video>
+    <p hidden>Video playback is unavailable. <a download>Download the MP4</a></p>
+  </dialog>
 
   <footer class="footer">
     © <span id="year"></span> Haoliang Sun · Built with plain HTML/CSS/JS · Hosted on GitHub Pages

@@ -387,6 +387,93 @@ a:hover { text-decoration: underline; }
   object-fit: cover;
   aspect-ratio: 5/3;
 }
+
+/* ---------- Publication video ---------- */
+.paper-video-cover {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  color: white;
+}
+/* Frame the two comparison columns, keeping the input and metrics in the full video. */
+.paper-video-cover img { transform: scale(1.22); transform-origin: top right; }
+.paper-video-cover svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, .82);
+  box-shadow: 0 0 0 1px #ffffffcc, 0 2px 8px #0003;
+  fill: currentColor;
+}
+.paper-video-cover:is(:hover, :focus-visible) svg { background: #2563eb; }
+.paper-video-cover span {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, .82);
+  padding: 1px 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.paper-video-link { display: inline-flex; align-items: center; gap: 5px; }
+.paper-video-link svg { width: 12px; height: 12px; fill: currentColor; }
+@media (pointer: coarse) {
+  .pub-body .pub-links .paper-video-link { min-height: 44px; padding-inline: 16px; }
+}
+
+html:has(#paper-video[open]) { overflow: hidden; }
+#paper-video {
+  width: min(1040px, 94vw);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 16px 70px #0005;
+}
+#paper-video::backdrop { background: rgba(6, 11, 22, .78); }
+#paper-video header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 5px 4px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.paper-video-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.paper-video-close:hover { background: var(--surface-2); }
+#paper-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 88px);
+  max-height: calc(100dvh - 88px);
+  object-fit: contain;
+  background: black;
+}
+#paper-video p { margin: 16px; font-size: 14px; }
+#paper-video:has(p:not([hidden])) video { display: none; }
+
 /* ---------- Education / generic lists ---------- */
 .edu { list-style: none; padding: 0; margin: 0; }
 .edu li {
